@@ -1,0 +1,77 @@
+-- CREATE DATABASE
+CREATE DATABASE Student_Marks_DB;
+USE Student_Marks_DB;
+
+-- COURSE TABLE
+CREATE TABLE Course(
+	CourseID VARCHAR(20) PRIMARY KEY,
+    Course_Name VARCHAR(30),
+    Credits INT,
+    Course_Duration VARCHAR(15)
+);
+
+-- STUDENT TABLE with new columns: Gender, Phone
+CREATE TABLE Student(
+	CourseID VARCHAR(20),
+	USN VARCHAR(20) PRIMARY KEY,
+    Student_Name VARCHAR(30),
+    Gender VARCHAR(10),
+    Phone VARCHAR(15),
+    Date_of_Birth DATE,
+    Age INT,
+    Email VARCHAR(50) UNIQUE,
+    FOREIGN KEY (CourseID) REFERENCES Course(CourseID)
+);
+
+-- STUDENT_MARKS TABLE with new columns: Python, AI
+CREATE TABLE Student_Marks(
+	CourseID VARCHAR(20),
+	USN VARCHAR(20),
+    Mathematics INT,
+    DBMS INT,
+    JAVA INT,
+    Python INT,
+    AI INT,
+    Total INT,
+    Average DECIMAL(10, 2),
+    Result VARCHAR(10),
+    FOREIGN KEY (USN) REFERENCES Student(USN),
+    FOREIGN KEY (CourseID) REFERENCES Course(CourseID)
+);
+
+-- INSERT COURSE DATA
+INSERT INTO Course VALUES ('CS202101', 'BCA-AI', 160, '3 Years');
+INSERT INTO Course VALUES ('CS202102', 'B-Tech-DS', 180, '4 Years');
+INSERT INTO Course VALUES ('CS202103', 'BSc-CS', 140, '3 Years');
+
+-- INSERT STUDENT DATA
+INSERT INTO Student VALUES 
+('CS202101', '1BCA24AI001', 'Varsheeni', 'Female', '9254374633', '2005-05-12', 20, 'varsheeni@college.com'),
+('CS202102', '1BTech24DS002', 'deekshith', 'Male', '9354563789', '2003-11-23', 22, 'deekshith@college.com'),
+('CS202103', '1BSc24CS003', 'Deesha', 'Female', '9547638456', '2004-07-30', 21, 'deesha@college.com');
+
+-- INSERT MARKS DATA
+INSERT INTO Student_Marks VALUES 
+('CS202101', '1BCA24AI001', 76, 85, 80, 98, 92, NULL, NULL, NULL),
+('CS202102', '1BTech24DS002', 75, 75, 77, 87, 75, NULL, NULL, NULL),
+('CS202103', '1BSc24CS003', 65, 60, 58, 68, 74, NULL, NULL, NULL);
+
+-- UPDATE TOTAL, AVERAGE, RESULT
+UPDATE Student_Marks 
+SET Total = Mathematics + DBMS + JAVA + Python + AI;
+
+UPDATE Student_Marks 
+SET Average = Total / 5;
+
+UPDATE Student_Marks 
+SET Result = 'PASS'
+WHERE Mathematics >= 35 AND DBMS >= 35 AND JAVA >= 35 AND Python >= 35 AND AI >= 35;
+
+UPDATE Student_Marks 
+SET Result = 'FAIL'
+WHERE Mathematics < 35 OR DBMS < 35 OR JAVA < 35 OR Python < 35 OR AI < 35;
+
+-- SELECT FINAL OUTPUT
+SELECT * FROM Course;
+SELECT * FROM Student;
+SELECT * FROM Student_Marks;
